@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>行政系统管理</title>
+  <link rel="stylesheet" href="style.css"> <!-- 引用样式表 -->
+</head>
+
+<body>
+
+  <!-- 顶部 -->
+  <div class="header">
+    <span class="title">行政系统管理</span>
+    <div class="role-select">
+      <!-- 头像和名字 -->
+      <div class="profile" id="profile">
+        <img src="avatar.jpg" alt="头像" class="avatar" />
+        <span class="username" id="username">张三</span>
+        <button id="dropdownBtn" class="dropdown-btn">▼</button>
+      </div>
+
+      <!-- 下拉菜单 -->
+      <div id="dropdownMenu" class="dropdown-menu">
+        <select id="roleSelect">
+          <option value="employee">普通员工</option>
+          <option value="admin">管理员</option>
+        </select>
+        <div class="divider"></div>
+        <button id="loginBtn">账号密码登录</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- 左侧 -->
+    <div class="sidebar">
+      <!-- 根据身份显示的功能区 -->
+      <div class="card" id="sidebarContent">
+        <h3>常用功能区</h3>
+        <p id="functionText">快捷功能 / 申请进度 / 报修进度</p>
+      </div>
+    </div>
+
+    <!-- 右侧内容 -->
+    <div class="content" id="content">
+      <h2 id="roleContent">普通员工功能</h2>
+      <!-- 活动公告（员工查看活动信息）-->
+      <div id="activityAnnouncement">
+        <h3>活动公告</h3>
+        <ul>
+          <li>年会活动：2026年5月20日，地点：公司大楼</li>
+          <li>团建活动：2026年6月15日，地点：郊外旅游</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script> <!-- 引用JavaScript文件 -->
+
+  <script>
+    // 获取元素
+    const profile = document.getElementById('profile');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const dropdownBtn = document.getElementById('dropdownBtn');
+    const loginBtn = document.getElementById('loginBtn');
+    const roleSelect = document.getElementById('roleSelect');
+    const username = document.getElementById('username');
+    const sidebarContent = document.getElementById('sidebarContent');
+    const roleContent = document.getElementById('roleContent');
+
+    // 点击头像显示下拉菜单
+    profile.addEventListener('click', () => {
+      dropdownMenu.classList.toggle('show');
+    });
+
+    // 点击登录按钮
+    loginBtn.addEventListener('click', () => {
+      alert("进入账号密码登录页面");
+    });
+
+    // 监听身份选择变化
+    roleSelect.addEventListener('change', (event) => {
+      const selectedRole = event.target.value;
+      
+      if (selectedRole === "employee") {
+        username.textContent = "张三";
+        roleContent.textContent = "普通员工功能";
+        sidebarContent.innerHTML = `
+          <h3>常用功能区</h3>
+          <p>快捷功能 / 申请进度 / 报修进度</p>
+        `;
+      } else if (selectedRole === "admin") {
+        username.textContent = "管理员";
+        roleContent.textContent = "管理员功能";
+        sidebarContent.innerHTML = `
+          <h3>管理员功能区</h3>
+          <p>报修管理 / 固定资产管理 / 数据分析</p>
+        `;
+      }
+
+      dropdownMenu.classList.remove('show');
+    });
+
+    // 点击页面其他部分隐藏下拉菜单
+    window.addEventListener('click', (event) => {
+      if (!profile.contains(event.target) && !dropdownMenu.contains(event.target)) {
+        dropdownMenu.classList.remove('show');
+      }
+    });
+  </script>
+
+</body>
+
+</html>
