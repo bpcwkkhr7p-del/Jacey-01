@@ -8,7 +8,7 @@ const switchRoleButton = document.getElementById('switchRole');
 const commonFunctions = document.getElementById('common-functions');
 const allFunctions = document.getElementById('all-functions');
 
-// 当前身份（默认为管理员）
+// 默认身份为管理员
 let currentRole = 'admin';
 let menuTimeout;
 
@@ -96,3 +96,6 @@ function openFeature(featureName) {
   const content = featureContentData[featureName] || "<p>此功能尚未开放。</p>";
   document.getElementById('feature-content').innerHTML = content;
 }
+
+// 初始化时设置默认身份为管理员
+updateFunctionality(currentRole);
